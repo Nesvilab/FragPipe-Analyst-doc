@@ -38,11 +38,14 @@ The density plot overlays the distribution of feature intensities at three stage
 
 ## Differential Expression Analysis
 
-Differential expression (DE) analysis is performed using [limma](https://bioconductor.org/packages/release/bioc/html/limma.html) with empirical Bayes moderation. Three comparison modes are available under **Advanced Options**:
+Differential expression (DE) analysis is performed using [limma](https://bioconductor.org/packages/release/bioc/html/limma.html) with empirical Bayes moderation. Four comparison modes are available under **Advanced Options**:
 
 - **All pairs** (default): Generates one contrast for every pairwise combination of conditions. For example, with conditions A, B, and C, this produces A vs B, A vs C, and B vs C. Use this when you want a complete view of all differences across conditions.
 - **Test vs control**: Compares each non-control condition against a specified control. Enter the name of the control condition in the "Name(s) of control condition" field. For example, with control "WT" and conditions KO1, KO2, this produces KO1 vs WT and KO2 vs WT. Use this for experiments with a clear reference group.
 - **One vs others**: Compares each condition against the average of all remaining conditions combined. For example, with conditions A, B, and C, this produces A vs (B+C), B vs (A+C), and C vs (A+B). Use this to identify features uniquely associated with each condition.
+- **Custom comparisons** (available since v1.27): Tests only the comparisons you list. Enter them in the "Comparisons (test_vs_control), separated by ';'" field in the form `test_vs_control`, using the condition names from the experiment annotation file. For example, `A_vs_B;C_vs_D;B_vs_C` produces exactly A vs B, C vs D, and B vs C. Condition names are case-sensitive, and each comparison must contain `_vs_` exactly once. An error message lists any comparison that does not follow this format or refers to an unknown condition. Use this for designs with several reference groups, or when only a few specific comparisons are of interest.
+
+In all modes, contrasts are named `X_vs_Y` (for example, `KO1_vs_WT` or `A_vs_others`), matching the names shown in the result plots and table. A positive log2 fold change means higher abundance in X, the first-named group.
 
 Results for each contrast include log2 fold change, p-value, and adjusted p-value (FDR), and are available in the downloadable results table. The significance thresholds (adjusted p-value cutoff and log2 fold change cutoff) can be configured in Advanced Options.
 
